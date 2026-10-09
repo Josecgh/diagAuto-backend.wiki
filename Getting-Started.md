@@ -18,7 +18,7 @@ git clone https://github.com/<org>/<repo>.git
 cd <repo>
 ```
 
-## 1. Configurar la Base de Datos
+## 2. Configurar la Base de Datos
 Crea una base de datos local en tu terminal de MySQL:
 ```sql
 CREATE DATABASE diagauto_db;
@@ -32,7 +32,7 @@ docker run --name diagauto-mysql \
   -d mysql:latest
 ```
 
-## 1. Configurar la Aplicación
+## 3. Configurar la Aplicación
 Crea una copia del archivo de configuración de ejemplo y rellena tus propios valores locales:
 ```bash
 cp src/main/resources/application.properties.example src/main/resources/application.properties
@@ -47,7 +47,7 @@ server.port=8443
 ```
 > ⚠️ **Importante**: Nunca subas el archivo `application.properties` al repositorio con credenciales reales. Asegúrate de añadirlo a tu `.gitignore` o utiliza variables de entorno del sistema (`${DB_PASSWORD}`).
 
-## 1. Instalar Dependencias
+## 4. Instalar Dependencias
 ```bash
 mvn clean install
 ```
@@ -78,13 +78,13 @@ Utilidades y Pruebas (Utils & Testing)
 * **`lombok`**: Reduce el código repetitivo en tus clases mediante anotaciones automáticas para getters, setters y constructores.
 * **`spring-boot-starter-data-jpa-test` / `webmvc-test`**: Entorno aislado de pruebas de repositorios e inyección de `MockMvc` para simular peticiones HTTP a los endpoints de vehículos y la pasarela de pago.
 
-## 1. Ejecutar el Servidor
+## 5. Ejecutar el Servidor
 ```bash
 mvn spring-boot:run
 ```
 Por defecto, tras la reconfiguración segura para conectarse con las cookies seguras del frontend, el servidor iniciará en **`https://localhost:8443`**.
 
-## 1. Verificar que funciona
+## 6. Verificar que funciona
 Abre tu terminal y realiza una petición de prueba al endpoint del inventario:
 ```bash
 curl https://localhost:8443/api/v1/vehicles
