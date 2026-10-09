@@ -61,21 +61,31 @@ mvn clean install -DskipTests
 **Framework principal**: Spring Boot 4.1.1 (Spring Framework 7.0.9)
 ### Núcleo y Persistencia (Core & Data)
 * **`spring-boot-starter-webmvc`**: Controladores REST, servidor embebido Tomcat y serialización/deserialización de JSON.
-* spring-boot-starter-data-jpa: Capa de persistencia de datos mediante Hibernate y repositorios JPA para la base de datos de vehículos.
-* spring-boot-starter-security: Autenticación y autorización basada en sesiones seguras para los usuarios.
-* spring-boot-starter-validation: Validación estricta de campos en los datos recibidos (ej: formato de matrículas o kilometrajes).
-* spring-boot-h2console: Habilita la consola web interna de H2 para depuración rápida de datos.
+* **`spring-boot-starter-data-jpa`**: Capa de persistencia de datos mediante Hibernate y repositorios JPA para la base de datos de vehículos.
+* **`spring-boot-starter-security`**: Autenticación y autorización basada en sesiones seguras para los usuarios.
+* **`spring-boot-starter-validation`**: Validación estricta de campos en los datos recibidos (ej: formato de matrículas o kilometrajes).
+* **`spring-boot-h2console`**: Habilita la consola web interna de H2 para depuración rápida de datos.
 
-Herramientas de Desarrollo (Dev Tools)
-* spring-boot-devtools: Recarga rápida y reinicio automático del servidor en caliente al modificar el código.
-* spring-boot-docker-compose: Gestión y arranque automático de los servicios de Docker Compose al iniciar la aplicación.
+### Herramientas de Desarrollo (Dev Tools)
+* **`spring-boot-devtools`**: Recarga rápida y reinicio automático del servidor en caliente al modificar el código.
+* **`spring-boot-docker-compose`**: Gestión y arranque automático de los servicios de Docker Compose al iniciar la aplicación.
 
-Motores de Base de Datos
-* h2: Base de datos relacional en memoria utilizada exclusivamente para tests unitarios y desarrollo ágil.
-* mysql-connector-j: Driver JDBC nativo para establecer la comunicación real con el servidor de MySQL.
+### Motores de Base de Datos
+* **`h2`**: Base de datos relacional en memoria utilizada exclusivamente para tests unitarios y desarrollo ágil.
+* **`mysql-connector-j`**: Driver JDBC nativo para establecer la comunicación real con el servidor de MySQL.
 
 Utilidades y Pruebas (Utils & Testing)
-* lombok: Reduce el código repetitivo en tus clases mediante anotaciones automáticas para getters, setters y constructores.
-* spring-boot-starter-data-jpa-test / webmvc-test: Entorno aislado de pruebas de repositorios e inyección de MockMvc para simular peticiones HTTP a los endpoints de vehículos y la pasarela de pago.
+* **`lombok`**: Reduce el código repetitivo en tus clases mediante anotaciones automáticas para getters, setters y constructores.
+* **`spring-boot-starter-data-jpa-test` / `webmvc-test`**: Entorno aislado de pruebas de repositorios e inyección de `MockMvc` para simular peticiones HTTP a los endpoints de vehículos y la pasarela de pago.
 
-5. Ejecutar el Servidor
+## 1. Ejecutar el Servidor
+```bash
+mvn spring-boot:run
+```
+Por defecto, tras la reconfiguración segura para conectarse con las cookies seguras del frontend, el servidor iniciará en **`https://localhost:8443`**.
+
+## 1. Verificar que funciona
+Abre tu terminal y realiza una petición de prueba al endpoint del inventario:
+```bash
+curl https://localhost:8443/api/v1/vehicles
+```
