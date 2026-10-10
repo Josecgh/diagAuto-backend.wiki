@@ -5,11 +5,13 @@ erDiagram
         Long id PK "AUTO_INCREMENT"
         String email UK "NOT NULL"
         String password "NOT NULL"
-        String account_status "NOT NULL"
+        String name "NOT NULL"
+        String last_name "NOT NULL"
+        ENUM account_status "NOT NULL"
     }
     VEHICLES {
         Long id PK "AUTO_INCREMENT"
-        String vehicle_type "NOT NULL"
+        ENUM vehicle_type "NOT NULL"
         String brand "NOT NULL"
         String model "NOT NULL"
         String plate "NOT NULL"
