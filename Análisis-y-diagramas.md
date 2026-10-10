@@ -22,3 +22,6 @@ erDiagram
     USERS ||--o{ VEHICLES : "owns"
 
 ```
+## Proporcionalidad
+* Un **usuario** (USERS) puede poseer cero, uno o varios vehículos (VEHICLES).
+* Un **vehículo** (VEHICLES) pertenece a exactamente un usuario (USERS).
