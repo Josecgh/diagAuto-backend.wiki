@@ -1,6 +1,6 @@
 # Contexto del Sistema
 **DiagAuto** utiliza una **arquitectura desacoplada**. Este repositorio contiene exclusivamente la API REST del backend, la cual es consumida por el frontend a través de HTTP/JSON.
-* **[Repositorio del Frontend]**(https://github.com/Josecgh/diagAuto-frontend).
+* **[Repositorio del Frontend](https://github.com/Josecgh/diagAuto-frontend)**.
 * **Backend (Este Repositorio)**: API REST desarrollada con Spring Boot que expone sus endpoints bajo el prefijo `api/v1`.
 * **Capa de Base de Datos**: MySQL (Entorno de producción ejecutándose mediante Docker) / H2 (Base de datos en memoria para desarrollo local).
 
