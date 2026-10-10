@@ -9,7 +9,7 @@ erDiagram
     }
     VEHICLES {
         Long id PK "AUTO_INCREMENT"
-        String vehicle_type "NOT NULL (CAR, MOTORCYCLE, VAN, etc.)"
+        String vehicle_type "NOT NULL"
         String brand "NOT NULL"
         String model "NOT NULL"
         String plate "NOT NULL"
@@ -19,5 +19,6 @@ erDiagram
         Long user_id FK "NOT NULL"
     }
 
-    USERS o{ VEHICLES : "owns"
+    USERS ||--o{ VEHICLES : "owns"
+
 ```
